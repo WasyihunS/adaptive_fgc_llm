@@ -229,26 +229,6 @@ outputs/apgc_run/
 └── ...
 ```
 
-## Upload to GitHub
-
-After creating a new empty GitHub repository, run the following commands from the project folder:
-
-```bash
-git init
-git add .
-git commit -m "Initial commit: APGC federated LLM fine-tuning"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPOSITORY_NAME.git
-git push -u origin main
-```
-
-Replace `YOUR_USERNAME` and `YOUR_REPOSITORY_NAME` with your GitHub account and repository name.
-
-## Recommended Repository Description
-
-```text
-Adaptive Privacy-Aware Gradient Compression for communication-efficient, user-level privacy-preserving federated fine-tuning of large language models with LoRA, differential privacy, and secure aggregation.
-```
 
 
 
