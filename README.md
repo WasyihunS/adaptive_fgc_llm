@@ -22,56 +22,7 @@ This repository implements a research prototype of **Adaptive Privacy-Aware Grad
 - **Communication accounting** with byte-level upload/download measurement per round.
 
 ## Proposed System Architecture Diagram
-
-```mermaid
-flowchart TB
-    A[Pretrained LLM<br/>LLaMA-3 8B] --> B[Server Initializes<br/>Global LoRA Parameters]
-    B --> C{Federated Round t}
-
-    C --> D1[Client 1<br/>Private Data]
-    C --> D2[Client 2<br/>Private Data]
-    C --> Dn[Client N<br/>Private Data]
-
-    D1 --> E1[Local LoRA Fine-Tuning]
-    D2 --> E2[Local LoRA Fine-Tuning]
-    Dn --> En[Local LoRA Fine-Tuning]
-
-    E1 --> F1[Local Gradient / Update]
-    E2 --> F2[Local Gradient / Update]
-    En --> Fn[Local Gradient / Update]
-
-    F1 --> G1[Optimization Importance Estimation]
-    F2 --> G2[Optimization Importance Estimation]
-    Fn --> Gn[Optimization Importance Estimation]
-
-    G1 --> H1[Privacy Importance Estimation]
-    G2 --> H2[Privacy Importance Estimation]
-    Gn --> Hn[Privacy Importance Estimation]
-
-    H1 --> I1[Privacy-Risk Score]
-    H2 --> I2[Privacy-Risk Score]
-    Hn --> In[Privacy-Risk Score]
-
-    I1 --> J1[Adaptive Sparsification<br/>+ Adaptive Quantization]
-    I2 --> J2[Adaptive Sparsification<br/>+ Adaptive Quantization]
-    In --> Jn[Adaptive Sparsification<br/>+ Adaptive Quantization]
-
-    J1 --> K1[Compression-Aware DP<br/>Clipping + Gaussian Noise]
-    J2 --> K2[Compression-Aware DP<br/>Clipping + Gaussian Noise]
-    Jn --> Kn[Compression-Aware DP<br/>Clipping + Gaussian Noise]
-
-    K1 --> L1[Secure Aggregation Masking]
-    K2 --> L2[Secure Aggregation Masking]
-    Kn --> Ln[Secure Aggregation Masking]
-
-    L1 --> M[Server Aggregation]
-    L2 --> M
-    Ln --> M
-
-    M --> N[Global Model Update]
-    N --> O[Evaluation<br/>Utility + Communication + Privacy]
-    O --> C
-```
+![APGC Proposed System Architecture](assets/apgc_architecture.png)
 
 ## APGC Pipeline
 
